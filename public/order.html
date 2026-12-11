@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Online - Savora Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-loader"><div class="loader-content"><h2>Savora</h2><div class="loader-spinner"></div></div></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">Savora</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="branches.html">Branches</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+            <li><a href="order.html" class="active">Order Online</a></li>
+            <li><a href="index.html#about-snippet">About</a></li>
+            <li><a href="index.html#contact-footer">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <div class="page-header-content">
+            <h1>Order Online</h1>
+            <p>Get your favorite Savora dishes delivered to your doorstep</p>
+        </div>
+    </section>
+
+    <!-- ===== ORDER CONTAINER ===== -->
+    <section class="order-section">
+        <div class="order-container">
+            
+            <!-- LEFT: Menu Grid -->
+            <div class="order-menu">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 30px;">Choose Your Dishes</h2>
+                <div class="order-controls">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for a dish..." class="search-input">
+                        <button class="search-btn" type="button" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <div class="filter-buttons" id="filterButtons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                    </div>
+                </div>
+                <div class="menu-grid" id="menuGrid" data-mode="order"></div>
+            </div>
+
+            <!-- RIGHT: Cart & Checkout Sidebar -->
+            <div class="order-sidebar">
+                <div class="cart-box">
+                    <h3><i class="fa-solid fa-cart-shopping"></i> Your Cart</h3>
+                    <div class="cart-items-container" id="cartItems">
+                        <p class="empty-cart-msg">Your cart is empty</p>
+                    </div>
+                    <div class="cart-summary">
+                        <div class="summary-row"><span>Subtotal:</span><span id="subtotal">0 EGP</span></div>
+                        <div class="summary-row"><span>Delivery:</span><span id="deliveryFee">0 EGP</span></div>
+                        <div class="summary-row total"><span>Total:</span><span id="totalAmount">0 EGP</span></div>
+                    </div>
+                </div>
+
+                <div class="checkout-box">
+                    <h3><i class="fa-solid fa-motorcycle"></i> Delivery Details</h3>
+                    <form id="checkoutForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="customer_name" required placeholder="Your name" maxlength="80">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" name="phone" required placeholder="01xxxxxxxxx" pattern="\+?[0-9 ]{8,15}">
+                        </div>
+                        <div class="form-group">
+                            <label>Area / City</label>
+                            <select id="areaSelect" name="area_id" required>
+                                <option value="">Select Area</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Building No.</label>
+                                <input type="text" name="building" required placeholder="12" maxlength="40">
+                            </div>
+                            <div class="form-group">
+                                <label>Apt / Floor</label>
+                                <input type="text" name="apartment" required placeholder="Apt 4, Floor 2" maxlength="60">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment_method" value="cash" required>
+                                    <div class="payment-card"><i class="fa-solid fa-money-bill-wave"></i><span>Cash</span></div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment_method" value="visa">
+                                    <div class="payment-card"><i class="fa-brands fa-cc-visa"></i><span>Visa</span></div>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment_method" value="apple">
+                                    <div class="payment-card"><i class="fa-brands fa-apple-pay"></i><span>Apple Pay</span></div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Visa card details (checked in the browser only, never stored) -->
+                        <div class="card-form" id="visaForm" hidden>
+                            <h4><i class="fa-solid fa-lock"></i> Card Details</h4>
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" autocomplete="cc-number">
+                            </div>
+                            <div class="form-group">
+                                <label>Cardholder Name</label>
+                                <input type="text" id="cardName" placeholder="Name on card" autocomplete="cc-name">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Expiry</label>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" inputmode="numeric" autocomplete="cc-exp">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="password" id="cardCvv" placeholder="123" maxlength="4" inputmode="numeric" autocomplete="cc-csc">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-form apple-note" id="applePayNote" hidden>
+                            <i class="fa-brands fa-apple-pay"></i>
+                            <p>Have your iPhone or Apple Watch ready. Pay the driver with Apple Pay on delivery.</p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary checkout-btn">Place Order</button>
+                    </form>
+                </div>
+
+                <!-- Order Tracking (Hidden by default) -->
+                <div class="tracking-box" id="trackingBox" style="display: none;">
+                    <h3><i class="fa-solid fa-route"></i> Order Tracking</h3>
+                    <p class="tracking-code">Order <strong id="trackingCode">-</strong> · <span id="trackingTotal"></span></p>
+                    <div class="tracking-steps">
+                        <div class="step active" id="step1"><i class="fa-solid fa-check"></i><span>Order Received</span></div>
+                        <div class="step" id="step2"><i class="fa-solid fa-fire-burner"></i><span>Preparing</span></div>
+                        <div class="step" id="step3"><i class="fa-solid fa-motorcycle"></i><span>On the Way</span></div>
+                        <div class="step" id="step4"><i class="fa-solid fa-house"></i><span>Delivered</span></div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="resetOrder()" style="width: 100%; margin-top: 20px;">New Order</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="contact-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Savora</h3>
+                <p>Where every bite tells a story.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://instagram.com" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://twitter.com" target="_blank" class="social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="branches.html">Branches</a></li>
+                    <li><a href="reservations.html">Reservations</a></li>
+                    <li><a href="order.html">Order Online</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <a href="https://maps.google.com/?q=123+Food+Street+Cairo" target="_blank" class="contact-link"><i class="fa-solid fa-location-dot"></i> 123 Food Street, Cairo</a>
+                <a href="tel:+201234567890" class="contact-link"><i class="fa-solid fa-phone"></i> +20 123 456 7890</a>
+                <a href="mailto:hello@savora.com" class="contact-link"><i class="fa-solid fa-envelope"></i> hello@savora.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Savora Restaurant. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "savora-restaurant",
+  "version": "1.0.0",
+  "description": "Savora Restaurant - full-stack web project (Node.js + Express + SQLite)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "reset-db": "node db.js --reset"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "express": "^4.22.3",
+    "nodemailer": "^10.6.6"
+  }
+}

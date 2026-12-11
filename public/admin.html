@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Savora Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-loader"><div class="loader-content"><h2>Savora</h2><div class="loader-spinner"></div></div></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">Savora</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="branches.html">Branches</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+            <li><a href="order.html">Order Online</a></li>
+            <li><a href="index.html#about-snippet">About</a></li>
+            <li><a href="index.html#contact-footer">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="admin-section" id="adminPage">
+        <aside class="admin-sidebar">
+            <div class="admin-hello"><i class="fa-solid fa-user-shield"></i><div><strong id="adminName">Admin</strong><small>Dashboard</small></div></div>
+            <button class="admin-tab active" data-tab="overview"><i class="fa-solid fa-chart-pie"></i> Overview</button>
+            <button class="admin-tab" data-tab="orders"><i class="fa-solid fa-receipt"></i> Orders <span class="tab-count" id="countOrders"></span></button>
+            <button class="admin-tab" data-tab="reservations"><i class="fa-regular fa-calendar-check"></i> Reservations</button>
+            <button class="admin-tab" data-tab="menu"><i class="fa-solid fa-utensils"></i> Menu</button>
+            <button class="admin-tab" data-tab="inbox"><i class="fa-solid fa-envelope"></i> Messages &amp; Reviews <span class="tab-count" id="countMessages"></span></button>
+            <button class="admin-tab logout" id="adminLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </aside>
+
+        <div class="admin-main">
+            <!-- OVERVIEW -->
+            <div class="admin-panel active" id="panel-overview">
+                <h2 class="admin-title">Overview</h2>
+                <div class="kpi-grid" id="kpis"></div>
+                <div class="admin-card">
+                    <h3><i class="fa-solid fa-fire"></i> Best Sellers</h3>
+                    <div id="topDishes"></div>
+                </div>
+            </div>
+
+            <!-- ORDERS -->
+            <div class="admin-panel" id="panel-orders">
+                <h2 class="admin-title">Orders <small>auto-refreshes every 10s</small></h2>
+                <div class="admin-filters" data-target="orders">
+                    <button class="chip active" data-status="all">All</button>
+                    <button class="chip" data-status="received">Received</button>
+                    <button class="chip" data-status="preparing">Preparing</button>
+                    <button class="chip" data-status="on_the_way">On the way</button>
+                    <button class="chip" data-status="delivered">Delivered</button>
+                    <button class="chip" data-status="cancelled">Cancelled</button>
+                </div>
+                <div class="table-wrap"><table class="admin-table">
+                    <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Placed</th><th>Status</th></tr></thead>
+                    <tbody id="ordersBody"></tbody>
+                </table></div>
+            </div>
+
+            <!-- RESERVATIONS -->
+            <div class="admin-panel" id="panel-reservations">
+                <h2 class="admin-title">Reservations</h2>
+                <div class="admin-filters" data-target="reservations">
+                    <button class="chip active" data-status="all">All</button>
+                    <button class="chip" data-status="confirmed">Confirmed</button>
+                    <button class="chip" data-status="completed">Completed</button>
+                    <button class="chip" data-status="cancelled">Cancelled</button>
+                </div>
+                <div class="table-wrap"><table class="admin-table">
+                    <thead><tr><th>Code</th><th>Guest</th><th>Branch</th><th>Date &amp; Time</th><th>Guests</th><th>Deposit</th><th>Status</th></tr></thead>
+                    <tbody id="reservationsBody"></tbody>
+                </table></div>
+            </div>
+
+            <!-- MENU -->
+            <div class="admin-panel" id="panel-menu">
+                <h2 class="admin-title">Menu <button class="btn btn-primary btn-sm" id="addDishBtn"><i class="fa-solid fa-plus"></i> Add Dish</button></h2>
+                <div class="search-bar admin-search"><input type="text" class="search-input" id="menuSearch" placeholder="Search dishes..."></div>
+                <div class="table-wrap"><table class="admin-table">
+                    <thead><tr><th></th><th>Dish</th><th>Category</th><th>Price</th><th>Featured</th><th>Available</th><th></th></tr></thead>
+                    <tbody id="menuBody"></tbody>
+                </table></div>
+            </div>
+
+            <!-- INBOX -->
+            <div class="admin-panel" id="panel-inbox">
+                <h2 class="admin-title">Messages</h2>
+                <div id="messagesList"></div>
+                <h2 class="admin-title">Latest Reviews</h2>
+                <div id="reviewsList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add / edit dish -->
+    <div class="modal-overlay" id="dishModal" hidden>
+        <form class="modal dish-form" id="dishForm">
+            <h3 id="dishFormTitle">Add Dish</h3>
+            <div class="form-row">
+                <div class="form-group"><label>Name</label><input name="name" required maxlength="80"></div>
+                <div class="form-group"><label>Category</label><select name="category" id="dishCategory" required></select></div>
+            </div>
+            <div class="form-group"><label>Description</label><textarea name="description" rows="2" required maxlength="400"></textarea></div>
+            <div class="form-row">
+                <div class="form-group"><label>Price (EGP)</label><input name="price" type="number" min="1" required></div>
+                <div class="form-group"><label>Sides (optional)</label><input name="sides" maxlength="200" placeholder="Fries • Rice"></div>
+            </div>
+            <div class="form-group"><label>Image URL</label><input name="image_url" type="url" required placeholder="https://..."></div>
+            <div class="form-row checks">
+                <label><input type="checkbox" name="is_featured"> Chef's pick (shown on home)</label>
+                <label><input type="checkbox" name="is_available" checked> Available</label>
+            </div>
+            <div class="modal-buttons">
+                <button type="button" class="btn btn-outline" id="dishCancel">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
