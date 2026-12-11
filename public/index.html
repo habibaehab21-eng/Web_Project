@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savora Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-loader"><div class="loader-content"><h2>Savora</h2><div class="loader-spinner"></div></div></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">Savora</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="branches.html">Branches</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+            <li><a href="order.html">Order Online</a></li>
+            <li><a href="index.html#about-snippet">About</a></li>
+            <li><a href="index.html#contact-footer">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Welcome to</p>
+            <h1 class="hero-title">Savora</h1>
+            <p class="hero-desc">Where every bite tells a story. Fresh ingredients, bold flavors, and an unforgettable dining experience.</p>
+            <div class="hero-buttons">
+                <a href="menu.html" class="btn btn-primary">Explore Menu</a>
+                <a href="reservations.html" class="btn btn-secondary">Book a Table</a>
+            </div>
+        </div>
+        <a href="#quick-nav" class="scroll-indicator" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ===== QUICK NAVIGATION CARDS ===== -->
+    <section class="quick-nav" id="quick-nav">
+        <h2 class="section-title">What Are You Looking For?</h2>
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-icon">🍽️</div>
+                <h3>Our Menu</h3>
+                <p>Discover our carefully crafted dishes made with the freshest ingredients.</p>
+                <a href="menu.html" class="card-link">View Menu →</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">📍</div>
+                <h3>Our Branches</h3>
+                <p>Find the nearest Savora branch to you and visit us today.</p>
+                <a href="branches.html" class="card-link">Find Branch →</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h3>Reservations</h3>
+                <p>Book your table in advance and enjoy a seamless dining experience.</p>
+                <a href="reservations.html" class="card-link">Book Now →</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🛵</div>
+                <h3>Order Online</h3>
+                <p>Get your favorite Savora dishes delivered right to your doorstep.</p>
+                <a href="order.html" class="card-link">Order Now →</a>
+            </div>
+        </div>
+    </section>
+
+   <!-- ===== FEATURED DISHES (FLIP CARDS) ===== -->
+<section class="featured">
+    <h2 class="section-title">Chef's Favorites</h2>
+    <div class="dishes-container" id="featuredGrid"></div>
+    <div class="featured-cta"><a href="menu.html" class="btn btn-primary">See Full Menu</a></div>
+</section>
+
+    <!-- ===== STATS (live from the database) ===== -->
+    <section class="stats-band">
+        <div class="stat"><i class="fa-solid fa-utensils"></i><span class="stat-num" data-stat="dishes">0</span><p>Signature Dishes</p></div>
+        <div class="stat"><i class="fa-solid fa-store"></i><span class="stat-num" data-stat="branches">0</span><p>Branches</p></div>
+        <div class="stat"><i class="fa-solid fa-face-smile"></i><span class="stat-num" data-stat="guests">0</span><p>Happy Guests</p></div>
+        <div class="stat"><i class="fa-solid fa-star"></i><span class="stat-num" data-stat="rating" data-decimals="1">0</span><p>Average Rating</p></div>
+    </section>
+    <!-- ===== ABOUT SNIPPET ===== -->
+    <section class="about-snippet" id="about-snippet">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=400&fit=crop" alt="Restaurant Interior">
+        </div>
+        <div class="about-text">
+            <h2 class="section-title">Our Story</h2>
+            <p>Founded in 2020, Savora was born from a passion for bringing people together over extraordinary food. Every dish on our menu is crafted with love, using locally sourced ingredients and time-honored recipes with a modern twist.</p>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials">
+        <h2 class="section-title">What Our Guests Say</h2>
+        <div class="testimonials-container" id="reviewsGrid"></div>
+        <div class="review-box" id="reviewBox"></div>
+    </section>
+
+    <!-- ===== CONTACT FORM ===== -->
+    <section class="contact-section" id="contact">
+        <h2 class="section-title">Get in Touch</h2>
+        <form class="contact-form" id="contactForm">
+            <div class="form-row">
+                <div class="form-group"><label><i class="fa-solid fa-user"></i> Name</label><input type="text" name="name" placeholder="Your name" required maxlength="80"></div>
+                <div class="form-group"><label><i class="fa-solid fa-envelope"></i> Email</label><input type="email" name="email" placeholder="you@example.com" required maxlength="120"></div>
+            </div>
+            <div class="form-group full-width"><label><i class="fa-solid fa-comment-dots"></i> Message</label><textarea name="message" rows="4" placeholder="How can we help?" required maxlength="1000"></textarea></div>
+            <button type="submit" class="btn btn-primary submit-btn"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+        </form>
+    </section>
+
+   <!-- ===== FOOTER ===== -->
+<footer class="footer" id="contact-footer">
+    <div class="footer-content">
+        
+        <!-- العمود الأول: البراند والسوشيال -->
+        <div class="footer-brand">
+            <h3>Savora</h3>
+            <p>Where every bite tells a story.</p>
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank" class="social-icon" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://twitter.com" target="_blank" class="social-icon" aria-label="X (Twitter)">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- العمود الثاني: الروابط السريعة -->
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="branches.html">Branches</a></li>
+                <li><a href="reservations.html">Reservations</a></li>
+                <li><a href="order.html">Order Online</a></li>
+            </ul>
+        </div>
+
+        <!-- العمود الثالث: التواصل -->
+        <div class="footer-contact">
+            <h4>Contact Us</h4>
+            <a href="https://maps.google.com/?q=123+Food+Street+Cairo" target="_blank" class="contact-link">
+                <i class="fa-solid fa-location-dot"></i> 123 Food Street, Cairo
+            </a>
+            <a href="tel:+201234567890" class="contact-link">
+                <i class="fa-solid fa-phone"></i> +20 123 456 7890
+            </a>
+            <a href="mailto:hello@savora.com" class="contact-link">
+                <i class="fa-solid fa-envelope"></i> hello@savora.com
+            </a>
+        </div>
+
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Savora Restaurant. All rights reserved.</p>
+    </div>
+</footer>
+    <script src="script.js"></script>
+</body>
+</html>

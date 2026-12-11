@@ -1,0 +1,524 @@
+[
+ {
+  "category": "appetizers",
+  "name": "Cream of Mushroom Soup",
+  "description": "Rich and creamy soup made with fresh wild mushrooms and thyme.",
+  "price": 180,
+  "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "appetizers",
+  "name": "Classic Caesar Salad",
+  "description": "Crisp romaine lettuce, parmesan, croutons, and Caesar dressing.",
+  "price": 220,
+  "image": "https://images.unsplash.com/photo-1746211108786-ca20c8f80ecd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "appetizers",
+  "name": "Greek Salad",
+  "description": "Fresh cucumbers, tomatoes, olives, and feta cheese with olive oil.",
+  "price": 200,
+  "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "appetizers",
+  "name": "Fresh Garden Salad",
+  "description": "Mixed greens, cherry tomatoes, carrots, and light vinaigrette.",
+  "price": 160,
+  "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "appetizers",
+  "name": "Spicy Salmon bits",
+  "description": "Bread bits toped with Creamy spicy salmon served with siratcha honey sauce, freshly baked pita bread.",
+  "price": 150,
+  "image": "https://images.unsplash.com/photo-1771154136172-0633db70b7dc?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "appetizers",
+  "name": "Guacamole & Chips",
+  "description": "Fresh avocado dip with lime and cilantro, served with tortilla chips.",
+  "price": 190,
+  "image": "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "appetizers",
+  "name": "Tomato Bruschetta",
+  "description": "Toasted bread topped with fresh tomatoes, garlic, and basil.",
+  "price": 170,
+  "image": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "appetizers",
+  "name": "Fried Calamari",
+  "description": "Crispy fried squid rings served with tartar sauce and lemon.",
+  "price": 240,
+  "image": "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "appetizers",
+  "name": "Chicken Spring Rolls",
+  "description": "Crunchy rolls filled with spiced chicken and vegetables.",
+  "price": 210,
+  "image": "https://images.unsplash.com/photo-1679310290259-78d9eaa32700?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "appetizers",
+  "name": "Mozzarella Sticks",
+  "description": "Golden fried cheese sticks served with marinara sauce.",
+  "price": 200,
+  "image": "https://images.unsplash.com/photo-1683694062041-cc62c5390b13?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "appetizers",
+  "name": "Spicy Chicken Wings",
+  "description": "8 pieces of wings tossed in our signature hot sauce.",
+  "price": 230,
+  "image": "https://images.unsplash.com/photo-1648580852350-3098af89f110?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3Df",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "appetizers",
+  "name": "Shrimp Cocktail",
+  "description": "Chilled jumbo shrimp served with zesty cocktail sauce.",
+  "price": 280,
+  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "main",
+  "name": "Grilled Chicken Breast",
+  "description": "Juicy chicken breast marinated in herbs and grilled.",
+  "price": 350,
+  "image": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400&h=300&fit=crop",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": false
+ },
+ {
+  "category": "main",
+  "name": "BBQ Beef Ribs",
+  "description": "Tender beef ribs slow-cooked with smoky BBQ sauce.",
+  "price": 450,
+  "image": "https://images.unsplash.com/photo-1595507238835-bff863eb6edb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": false
+ },
+ {
+  "category": "main",
+  "name": "Ribeye Steak",
+  "description": "Premium cut ribeye steak, grilled to your liking.",
+  "price": 650,
+  "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=300&fit=crop",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": false
+ },
+ {
+  "category": "main",
+  "name": "Herb Lamb Chops",
+  "description": "Tender lamb chops marinated in rosemary and garlic.",
+  "price": 700,
+  "image": "https://images.unsplash.com/photo-1734987052573-0fbe611842ae?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": false
+ },
+ {
+  "category": "main",
+  "name": "Grilled Salmon Fillet",
+  "description": "Fresh Atlantic salmon with lemon butter sauce.",
+  "price": 550,
+  "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=300&fit=crop",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": true
+ },
+ {
+  "category": "main",
+  "name": "Seafood Platter",
+  "description": "A mix of grilled shrimp, calamari, and fish fillet.",
+  "price": 750,
+  "image": "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=400&h=300&fit=crop",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": false
+ },
+ {
+  "category": "main",
+  "name": "Classic Beef Burger",
+  "description": "Angus beef patty with cheddar, lettuce, and special sauce.",
+  "price": 320,
+  "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": false
+ },
+ {
+  "category": "main",
+  "name": "Crispy Chicken Burger",
+  "description": "Crunchy chicken fillet with coleslaw and mayo.",
+  "price": 290,
+  "image": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": false
+ },
+ {
+  "category": "main",
+  "name": "Roasted Duck Breast",
+  "description": "Pan-seared duck breast with orange glaze.",
+  "price": 600,
+  "image": "https://images.unsplash.com/photo-1432139509613-5c4255815697?w=400&h=300&fit=crop",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": false
+ },
+ {
+  "category": "main",
+  "name": "Veal Steak",
+  "description": "Tender veal steak cooked with mushrooms and cream.",
+  "price": 680,
+  "image": "https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&h=300&fit=crop",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": false
+ },
+ {
+  "category": "main",
+  "name": "Mixed Grill Platter",
+  "description": "A combination of steak, chicken, and kofta.",
+  "price": 800,
+  "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": false
+ },
+ {
+  "category": "main",
+  "name": "Herb Roasted Turkey",
+  "description": "Sliced turkey breast with cranberry sauce.",
+  "price": 400,
+  "image": "https://images.unsplash.com/photo-1574672280600-4accfa5b6f98?w=400&h=300&fit=crop",
+  "sides": "Fries • Sautéed Veggies • Rice • Pasta",
+  "featured": false
+ },
+ {
+  "category": "italian",
+  "name": "Truffle Pizza",
+  "description": "Wood-fired artisan pizza topped with fresh mozzarella, wild mushrooms, and a drizzle of premium truffle oil. Pure Italian elegance.",
+  "price": 380,
+  "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": true
+ },
+ {
+  "category": "italian",
+  "name": "Margherita Pizza",
+  "description": "Classic wood-fired pizza with mozzarella and basil.",
+  "price": 280,
+  "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "italian",
+  "name": "Pepperoni Pizza",
+  "description": "Loaded with spicy pepperoni and melted mozzarella.",
+  "price": 320,
+  "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "italian",
+  "name": "BBQ Chicken Pizza",
+  "description": "Grilled chicken, red onions, and BBQ sauce base.",
+  "price": 340,
+  "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "italian",
+  "name": "Veggie Supreme Pizza",
+  "description": "Bell peppers, mushrooms, olives, and onions.",
+  "price": 300,
+  "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "italian",
+  "name": "Four Cheese Pizza",
+  "description": "Mozzarella, parmesan, gorgonzola, and ricotta.",
+  "price": 330,
+  "image": "https://images.unsplash.com/photo-1669490883041-2d0ac48bc4c8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "italian",
+  "name": "Meat Lovers Pizza",
+  "description": "Pepperoni, sausage, bacon, and ground beef.",
+  "price": 360,
+  "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "italian",
+  "name": "Creamy Carbonara",
+  "description": "Spaghetti with eggs, parmesan, pancetta, and pepper.",
+  "price": 290,
+  "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "italian",
+  "name": "Classic Bolognese",
+  "description": "Tagliatelle pasta with rich slow-cooked meat sauce.",
+  "price": 280,
+  "image": "https://images.unsplash.com/photo-1626844131082-256783844137?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "italian",
+  "name": "Chicken Alfredo",
+  "description": "Fettuccine pasta with creamy white sauce and chicken.",
+  "price": 310,
+  "image": "https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "italian",
+  "name": "Pesto Genovese",
+  "description": "Spaghetti with fresh basil pesto and pine nuts.",
+  "price": 270,
+  "image": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Fresh Mojito",
+  "description": "Mint, lime, sugar, and sparkling water.",
+  "price": 120,
+  "image": "https://images.unsplash.com/photo-1623593688280-a5aec8ac4ae7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Fresh Lemonade",
+  "description": "Classic lemon juice with mint and ice.",
+  "price": 90,
+  "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Fresh Orange Juice",
+  "description": "100% freshly squeezed orange juice.",
+  "price": 90,
+  "image": "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Mango Juice",
+  "description": "Rich and sweet Egyptian mango juice.",
+  "price": 100,
+  "image": "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Berry Smoothie",
+  "description": "Mixed berries blended with yogurt and honey.",
+  "price": 140,
+  "image": "https://images.unsplash.com/photo-1600718374662-0483d2b9da44?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D?w=400&h=400&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Iced Peach Tea",
+  "description": "Cold brewed tea with peach flavor and ice.",
+  "price": 110,
+  "image": "https://images.unsplash.com/photo-1720118301117-8a0a9e2e53cb?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Green Tea",
+  "description": "Premium green tea leaves with jasmine.",
+  "price": 70,
+  "image": "https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Chamomile Tea",
+  "description": "Soothing chamomile flowers with honey.",
+  "price": 70,
+  "image": "https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Earl Grey Tea",
+  "description": "Black tea infused with bergamot oil.",
+  "price": 75,
+  "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Hot Chocolate",
+  "description": "Rich Belgian chocolate with steamed milk.",
+  "price": 130,
+  "image": "https://images.unsplash.com/photo-1637572815755-c4b80092dce1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Espresso",
+  "description": "Strong and bold single shot of coffee.",
+  "price": 80,
+  "image": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Iced Americano",
+  "description": "Espresso diluted with water and ice.",
+  "price": 90,
+  "image": "https://images.unsplash.com/photo-1581996323441-538096e854b9?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Cappuccino",
+  "description": "Espresso with steamed milk and foam.",
+  "price": 110,
+  "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Caramel Latte",
+  "description": "Espresso, steamed milk, and caramel syrup.",
+  "price": 120,
+  "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "drinks",
+  "name": "Hazelnut Macchiato",
+  "description": "Espresso marked with foam and hazelnut.",
+  "price": 125,
+  "image": "https://images.unsplash.com/photo-1594491777086-2ab2f28db7a1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "desserts",
+  "name": "Classic Tiramisu",
+  "description": "Coffee-soaked ladyfingers and mascarpone cream.",
+  "price": 180,
+  "image": "https://images.unsplash.com/photo-1605621234603-421e591840cd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": true
+ },
+ {
+  "category": "desserts",
+  "name": "Berries Cheesecake",
+  "description": "Creamy cheesecake with berry topping.",
+  "price": 200,
+  "image": "https://images.unsplash.com/photo-1779282159217-226d9e831c03?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "desserts",
+  "name": "Chocolate Lava Cake",
+  "description": "Warm cake with a molten chocolate center.",
+  "price": 220,
+  "image": "https://images.unsplash.com/photo-1673551490812-eaee2e9bf0ef?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "desserts",
+  "name": "Fudge Brownie",
+  "description": "Dense chocolate brownie with walnuts.",
+  "price": 190,
+  "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "desserts",
+  "name": "Ice Cream Sundae",
+  "description": "3 scoops with chocolate sauce and nuts.",
+  "price": 170,
+  "image": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "desserts",
+  "name": "Crème Brûlée",
+  "description": "Rich custard base with a caramelized sugar top.",
+  "price": 210,
+  "image": "https://images.unsplash.com/photo-1676300184943-09b2a08319a3?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "desserts",
+  "name": "Warm Apple Pie",
+  "description": "Served with a scoop of vanilla ice cream.",
+  "price": 180,
+  "image": "https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?w=400&h=300&fit=crop",
+  "sides": null,
+  "featured": false
+ },
+ {
+  "category": "desserts",
+  "name": "Cheese Kunafa",
+  "description": "Crispy pastry with melted cheese and syrup.",
+  "price": 230,
+  "image": "https://images.unsplash.com/photo-1590429878071-1fabde685deb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+  "sides": null,
+  "featured": false
+ }
+]
