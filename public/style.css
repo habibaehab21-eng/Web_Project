@@ -2170,3 +2170,5 @@ button.btn.btn-outline { border: 2px solid var(--gold); }
     .nav-account-quick { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; margin-right: 14px; font-size: 0.85rem; }
     .nav-links li:last-child { display: none; }
 }
+.cart-summary .summary-row span:last-child { color: var(--ink); font-weight: 600; }
+.form-group .payment-card i { width: auto; flex-shrink: 0; } .form-group label.payment-option { display: block; margin-bottom: 0; }
