@@ -173,6 +173,46 @@ document.addEventListener('DOMContentLoaded', async () => {
         } catch (err) { toast(err.message, 'error'); }
     });
 
+    // ---------- transactions ----------
+    const isoDay = (d) => d.toISOString().slice(0, 10);
+    $('#txFrom').value = isoDay(new Date(Date.now() - 30 * 864e5));
+    $('#txTo').value = isoDay(new Date());
+    async function loadTransactions() {
+        const t = await api(`/api/admin/transactions?from=${$('#txFrom').value}&to=${$('#txTo').value}`);
+        $('#txBody').innerHTML = t.rows.length ? t.rows.map((r) => `
+            <tr>
+                <td><small>${esc(r.created_at)}</small></td>
+                <td>${esc(r.type)}</td>
+                <td><strong>${esc(r.ref)}</strong></td>
+                <td>${esc(r.customer)}</td>
+                <td>${esc(r.method.toUpperCase())}</td>
+                <td>${egp(r.amount)}</td>
+            </tr>`).join('') : '<tr><td colspan="6" class="empty-state small">No transactions in this period.</td></tr>';
+        $('#txTotal').textContent = `${t.rows.length} transactions · Total ${egp(t.total)}`;
+    }
+    $('#txForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        loadTransactions().catch((err) => toast(err.message, 'error'));
+    });
+
+    // ---------- users ----------
+    let users = [];
+    function renderUsers() {
+        const term = $('#userSearch').value.toLowerCase();
+        const list = users.filter((u) => `${u.name} ${u.email}`.toLowerCase().includes(term));
+        $('#usersBody').innerHTML = list.length ? list.map((u) => `
+            <tr>
+                <td><strong>${esc(u.name)}</strong></td>
+                <td>${esc(u.email)}<br><small>${esc(u.phone || '')}</small></td>
+                <td>${u.role === 'admin' ? 'Admin' : 'Customer'}</td>
+                <td><small>${esc(u.created_at.slice(0, 10))}</small></td>
+                <td>${u.orders}</td>
+                <td>${u.reservations}</td>
+            </tr>`).join('') : '<tr><td colspan="6" class="empty-state small">No users found.</td></tr>';
+    }
+    async function loadUsers() { users = await api('/api/admin/users'); renderUsers(); }
+    $('#userSearch').addEventListener('input', renderUsers);
+
     // ---------- inbox ----------
     async function loadInbox() {
         const [messages, reviews] = await Promise.all([api('/api/admin/messages'), api('/api/reviews')]);
@@ -203,7 +243,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     try {
-        await Promise.all([loadSummary(), loadOrders(), loadReservations(), loadMenu(), loadInbox()]);
+        await Promise.all([loadSummary(), loadOrders(), loadReservations(), loadMenu(), loadTransactions(), loadUsers(), loadInbox()]);
     } catch (err) { toast(err.message, 'error'); }
 
     // New orders show up without reloading (skip while a status menu is open).

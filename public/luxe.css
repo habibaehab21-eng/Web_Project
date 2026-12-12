@@ -488,3 +488,8 @@ select option { background: var(--surface); color: var(--ink); }
     .hero-subtitle { white-space: nowrap; letter-spacing: 4px; font-size: 0.7rem; gap: 12px; }
     .hero-subtitle::before, .hero-subtitle::after { width: 28px; }
 }
+
+/* Admin transactions report */
+.tx-form { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 18px; }
+.tx-form .form-group { margin-bottom: 0; }
+.tx-total { margin-top: 14px; text-align: right; color: var(--gold); font-family: var(--serif); font-size: 1.4rem; }
