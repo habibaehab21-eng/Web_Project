@@ -64,6 +64,13 @@ database there with the sample data; after that, orders and bookings survive res
 
 To send emails online, add the same `SMTP_...` / `MAIL_FROM` values from `.env.example` as environment variables on the host.
 
+## Project documents (`docs/`)
+
+- `Savora_Phase2_Report.pdf` / `.docx`: Phase 2 report (SRS, UML diagrams, database, test cases, Jira plan)
+- `Savora_Poster_A1.pdf` / `.png`: project poster (A1)
+- `Savora_Test_Execution_Video.mp4`: test execution video
+- `diagrams/`: all UML diagrams as PNG
+- `Requirements_Checklist.md` / `.docx`: course requirements and their status
 ## Features
 
 **Customers**
