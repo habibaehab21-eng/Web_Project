@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "reset-db": "node db.js --reset"
+    "reset-db": "node db.js --reset",
+    "test-email": "node test-email.js"
   },
   "engines": {
     "node": ">=22.13"

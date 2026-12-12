@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reservations - Savora Restaurant</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="luxe.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="page-loader"><div class="loader-content"><h2>Savora</h2><div class="loader-spinner"></div></div></div>
@@ -126,8 +127,8 @@
                         </div>
 
                         <!-- Visa Form -->
-                        <div id="visaForm" style="display: none; margin-top: 20px; padding: 20px; background: #f9f9f9; border-radius: 10px; border: 1px solid #ddd;">
-                            <h4 style="margin-bottom: 15px; color: #1B1B1B;"><i class="fa-solid fa-lock" style="color: #C8956C;"></i> Card Details</h4>
+                        <div id="visaForm" class="pay-box" style="display: none; margin-top: 20px; padding: 20px;">
+                            <h4 style="margin-bottom: 15px;"><i class="fa-solid fa-lock" style="color: #C8956C;"></i> Card Details</h4>
                             <div class="form-group full-width">
                                 <label>Card Number</label>
                                 <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" inputmode="numeric" autocomplete="cc-number">
@@ -149,11 +150,11 @@
                         </div>
 
                         <!-- Fawry Details -->
-                        <div id="fawryForm" style="display: none; margin-top: 20px; padding: 20px; background: #f9f9f9; border-radius: 10px; border: 1px solid #ddd; text-align: center;">
-                            <h4 style="margin-bottom: 15px; color: #1B1B1B;"><i class="fa-solid fa-store" style="color: #C8956C;"></i> Fawry Payment</h4>
-                            <p style="color: #666; margin-bottom: 10px;">Your Fawry reference number is generated when you confirm. Pay it at any Fawry outlet within 24 hours.</p>
-                            <div style="background: #fff; padding: 15px; border: 2px dashed #C8956C; border-radius: 8px; display: inline-block;">
-                                <span style="color: #666;">Reference:</span>
+                        <div id="fawryForm" class="pay-box" style="display: none; margin-top: 20px; padding: 20px; text-align: center;">
+                            <h4 style="margin-bottom: 15px;"><i class="fa-solid fa-store" style="color: #C8956C;"></i> Fawry Payment</h4>
+                            <p style="margin-bottom: 10px;">Your Fawry reference number is generated when you confirm. Pay it at any Fawry outlet within 24 hours.</p>
+                            <div class="fawry-ref" style="padding: 15px; display: inline-block;">
+                                <span>Reference:</span>
                                 <strong id="fawryRef" style="color: #C8956C; font-size: 1.2rem; letter-spacing: 2px; margin-left: 10px;">FW-XXXX-XXXX</strong>
                             </div>
                         </div>
