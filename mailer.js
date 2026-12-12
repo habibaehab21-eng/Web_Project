@@ -12,6 +12,10 @@ const transporter = enabled && nodemailer.createTransport({
     auth: { user: SMTP_USER, pass: SMTP_PASS },
 });
 
+// MAIL_FROM may be a full "Name <address>" (needed for Brevo, whose login is not an address you can send from)
+// or just a display name, in which case the login address is used.
+const FROM = MAIL_FROM?.includes('<') ? MAIL_FROM : `"${MAIL_FROM || 'Savora Restaurant'}" <${SMTP_USER}>`;
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function reservationHtml(r) {
@@ -46,7 +50,7 @@ function reservationHtml(r) {
 // Fire-and-forget: a mail problem must never break the booking itself.
 function sendReservationConfirmation(r) {
     const mail = {
-        from: MAIL_FROM || SMTP_USER,
+        from: FROM,
         to: r.email,
         subject: `Your Savora reservation ${r.code} is confirmed`,
         html: reservationHtml(r),
@@ -60,4 +64,4 @@ function sendReservationConfirmation(r) {
         .catch((e) => console.error(`Could not send email to ${r.email}: ${e.message}`));
 }
 
-module.exports = { enabled, sendReservationConfirmation, reservationHtml };
+module.exports = { enabled, transporter, FROM, sendReservationConfirmation, reservationHtml };

@@ -42,13 +42,16 @@ The login page also has **Demo accounts** buttons that fill these in. They only 
 When someone books a table, the site emails them a confirmation (code, branch, date, deposit).
 Without settings, the email is only printed in the terminal and the site works normally.
 
-To send real emails from a Gmail account:
-1. Turn on **2-Step Verification** for that Gmail account.
-2. Create an **App password** at https://myaccount.google.com/apppasswords
-3. Copy `.env.example` to `.env` and fill in the Gmail address and the app password.
-4. Restart the server. The terminal will say `Emails: ON`.
+To send real emails (free with Brevo, 300 emails a day):
+1. Create a free account at https://www.brevo.com.
+2. In Brevo open **Settings > SMTP & API > SMTP**, note the **Login** and click **Generate SMTP key**.
+3. Copy `.env.example` to `.env` and fill in the login, the key, and `MAIL_FROM` with the email you signed up with.
+4. Check it with `npm run test-email` (sends a sample booking email to the `MAIL_FROM` address).
+5. Restart the server. The terminal will say `Emails: ON`.
 
-`.env` holds a password, so it is excluded from git. Don't put it in the submitted ZIP.
+Gmail works too: use `smtp.gmail.com`, port `465`, the Gmail address, and a Gmail **App password**.
+
+`.env` holds a secret key, so it is excluded from git. Don't put it in the submitted ZIP.
 
 ## Putting it online
 
@@ -89,6 +92,7 @@ Web_Project/
 ├── db.js                Opens the database, creates tables, inserts sample data
 ├── mailer.js            Sends booking confirmation emails
 ├── .env.example         Email settings template (copy to .env)
+├── test-email.js        Sends a sample email to check the .env settings
 ├── database/
 │   ├── savora.db        SQLite database file (with sample data)
 │   ├── schema.sql       Table definitions (users, menu_items, orders, ...)
@@ -97,6 +101,7 @@ Web_Project/
 │   ├── index.html  menu.html  branches.html  reservations.html  order.html
 │   ├── login.html  account.html  admin.html
 │   ├── style.css
+│   ├── luxe.css         Dark luxury theme (loaded after style.css)
 │   ├── script.js        Site logic (shared by all pages)
 │   └── admin.js         Admin dashboard logic
 └── package.json

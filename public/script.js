@@ -8,7 +8,8 @@ const egp = (n) => `${Number(n).toLocaleString('en-US')} EGP`;
 const formToObject = (form) => Object.fromEntries(new FormData(form));
 
 async function api(url, { method = 'GET', body } = {}) {
-    const res = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body && JSON.stringify(body) });
+    const res = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body && JSON.stringify(body) })
+        .catch(() => { throw new Error("Can't reach the Savora server. Make sure it is running (npm start) and try again."); });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'Something went wrong, please try again');
     return data;
@@ -78,7 +79,7 @@ function dishCard(item, mode) {
         <div class="dish-card-inner">
             <div class="dish-card-front">
                 <img src="${esc(item.image_url)}" alt="${esc(item.name)}" loading="lazy">${badge}
-                <div class="dish-name-box"><h3>${esc(item.name)}</h3></div>
+                <div class="dish-name-box"><h3>${esc(item.name)}</h3><span class="front-price">${egp(item.price)}</span></div>
             </div>
             <div class="dish-card-back">
                 <h3>${esc(item.name)}</h3>
