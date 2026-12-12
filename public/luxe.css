@@ -428,7 +428,7 @@ select option { background: var(--surface); color: var(--ink); }
 .chip.active, .chip:hover { background: var(--gold); color: #14110c; border-color: var(--gold); }
 .admin-table th { background: var(--bg-2); color: var(--muted); font-weight: 400; letter-spacing: 1.5px; }
 .admin-table td { border-top-color: var(--line); color: var(--text); }
-.admin-table tbody tr:hover { background: #1e1b17; }
+.admin-table.table { --bs-table-bg: transparent; --bs-table-color: var(--text); --bs-table-border-color: var(--line); --bs-table-hover-bg: #1e1b17; --bs-table-hover-color: var(--text); }
 .admin-table small { color: var(--muted); }
 .thumb { border-radius: var(--radius); }
 .status-select.status-received, .status-select.status-confirmed { background: rgba(98, 145, 214, 0.15); }
