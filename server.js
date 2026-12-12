@@ -2,6 +2,8 @@
 try { process.loadEnvFile(require('node:path').join(__dirname, '.env')); } catch { /* no .env: emails are logged only */ }
 const express = require('express');
 const mailer = require('./mailer');
+const events = require('./events');
+const { paymentFor, ORDER_METHODS, BOOKING_METHODS } = require('./payments');
 const crypto = require('node:crypto');
 const path = require('node:path');
 const { open, hashPassword, checkPassword, code } = require('./db');
@@ -187,19 +189,18 @@ app.post('/api/reservations', h((req) => {
     if (!isPhone(phone)) fail(400, 'Please enter a valid phone number');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < new Date().toISOString().slice(0, 10)) fail(400, 'Please choose a valid future date');
     if (!TIME_SLOTS.includes(time)) fail(400, 'Please choose a valid time');
-    if (!['visa', 'fawry'].includes(payment)) fail(400, 'Invalid payment method');
+    const pay = paymentFor(payment, BOOKING_METHODS) || fail(400, 'Invalid payment method');
     const left = seatsLeft(branchId, date, time);
     if (guests > left) fail(409, left ? `Only ${left} seats left at this time` : 'This time slot is fully booked, please pick another');
 
     // Card details never reach the server; only the method and Fawry reference are kept.
-    const shownRef = /^FW-\d{4}-\d{4}$/.test(b.payment_ref) ? b.payment_ref : null; // the reference the customer saw on screen
-    const paymentRef = payment === 'fawry' ? (shownRef || `FW-${crypto.randomInt(1000, 9999)}-${crypto.randomInt(1000, 9999)}`) : null;
+    const paymentRef = pay.reference(b.payment_ref);
     const resCode = code('RSV');
     run(`INSERT INTO reservations (code, user_id, branch_id, full_name, email, phone, res_date, res_time, guests, deposit, payment_method, payment_ref, special_requests)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         resCode, user?.id ?? null, branchId, full_name, email, phone, date, time, guests, guests * DEPOSIT_PER_PERSON, payment, paymentRef, requests);
     const saved = get(`SELECT r.*, b.name AS branch FROM reservations r JOIN branches b ON b.id = r.branch_id WHERE r.code = ?`, resCode);
-    mailer.sendReservationConfirmation(saved);
+    events.emit('reservation:created', saved);
     return { ...saved, email_sent: mailer.enabled };
 }));
 
@@ -216,7 +217,7 @@ app.post('/api/orders', h((req) => {
     const apartment = text(b, 'apartment', { max: 60 });
     const payment = text(b, 'payment_method', { max: 10 });
     if (!isPhone(phone)) fail(400, 'Please enter a valid phone number');
-    if (!['cash', 'visa', 'apple'].includes(payment)) fail(400, 'Invalid payment method');
+    paymentFor(payment, ORDER_METHODS) || fail(400, 'Invalid payment method');
     const area = get('SELECT * FROM delivery_areas WHERE id = ?', int(b.area_id, 'area', 1, 1e9)) || fail(400, 'Unknown area');
     if (!Array.isArray(b.items) || !b.items.length || b.items.length > 50) fail(400, 'Your cart is empty');
 
@@ -237,7 +238,9 @@ app.post('/api/orders', h((req) => {
         for (const l of lines) run('INSERT INTO order_items (order_id, menu_item_id, item_name, unit_price, quantity) VALUES (?, ?, ?, ?, ?)', id, l.item.id, l.item.name, l.item.price, l.qty);
         db.exec('COMMIT');
     } catch (e) { db.exec('ROLLBACK'); throw e; }
-    return orderWithItems(get(`${ORDER_SQL} WHERE o.tracking_code = ?`, tracking));
+    const order = orderWithItems(get(`${ORDER_SQL} WHERE o.tracking_code = ?`, tracking));
+    events.emit('order:created', order);
+    return order;
 }));
 
 app.get('/api/orders/track/:code', h((req) =>
@@ -258,6 +261,7 @@ app.patch('/api/my/reservations/:id/cancel', h((req) => {
     const u = requireUser(req);
     const r = run(`UPDATE reservations SET status = 'cancelled' WHERE id = ? AND user_id = ? AND status = 'confirmed'`, req.params.id, u.id);
     if (!r.changes) fail(404, 'Reservation not found or already closed');
+    events.emit('reservation:status', { id: Number(req.params.id), status: 'cancelled' });
     return { ok: true };
 }));
 
@@ -282,6 +286,7 @@ app.patch('/api/admin/orders/:id', h((req) => {
     requireAdmin(req);
     if (!ORDER_STATUSES.includes(req.body.status)) fail(400, 'Invalid status');
     if (!run('UPDATE orders SET status = ? WHERE id = ?', req.body.status, req.params.id).changes) fail(404, 'Order not found');
+    events.emit('order:status', { id: Number(req.params.id), status: req.body.status });
     return { ok: true };
 }));
 
@@ -294,6 +299,7 @@ app.patch('/api/admin/reservations/:id', h((req) => {
     requireAdmin(req);
     if (!RES_STATUSES.includes(req.body.status)) fail(400, 'Invalid status');
     if (!run('UPDATE reservations SET status = ? WHERE id = ?', req.body.status, req.params.id).changes) fail(404, 'Reservation not found');
+    events.emit('reservation:status', { id: Number(req.params.id), status: req.body.status });
     return { ok: true };
 }));
 
@@ -331,6 +337,31 @@ app.delete('/api/admin/menu/:id', h((req) => {
 app.get('/api/admin/messages', h((req) => { requireAdmin(req); return all('SELECT * FROM messages ORDER BY id DESC'); }));
 app.patch('/api/admin/messages/:id/read', h((req) => { requireAdmin(req); run('UPDATE messages SET is_read = 1 WHERE id = ?', req.params.id); return { ok: true }; }));
 app.delete('/api/admin/reviews/:id', h((req) => { requireAdmin(req); run('DELETE FROM reviews WHERE id = ?', req.params.id); return { ok: true }; }));
+
+// Money received in a date range: orders and reservation deposits that were not cancelled.
+const isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d);
+app.get('/api/admin/transactions', h((req) => {
+    requireAdmin(req);
+    const today = new Date().toISOString().slice(0, 10);
+    const from = isDay(req.query.from) ? req.query.from : today;
+    const to = isDay(req.query.to) ? req.query.to : today;
+    if (from > to) fail(400, 'Start date must be before end date');
+    const rows = all(`SELECT created_at, 'Order' AS type, tracking_code AS ref, customer_name AS customer, payment_method AS method, total AS amount
+                        FROM orders WHERE status != 'cancelled' AND date(created_at) BETWEEN ? AND ?
+                      UNION ALL
+                      SELECT created_at, 'Reservation deposit', code, full_name, payment_method, deposit
+                        FROM reservations WHERE status != 'cancelled' AND date(created_at) BETWEEN ? AND ?
+                      ORDER BY created_at`, from, to, from, to);
+    return { from, to, rows, total: rows.reduce((s, r) => s + r.amount, 0) };
+}));
+
+app.get('/api/admin/users', h((req) => {
+    requireAdmin(req);
+    return all(`SELECT u.id, u.name, u.email, u.phone, u.role, u.created_at,
+                       (SELECT COUNT(*) FROM orders o WHERE o.user_id = u.id) AS orders,
+                       (SELECT COUNT(*) FROM reservations r WHERE r.user_id = u.id) AS reservations
+                FROM users u ORDER BY u.id DESC`);
+}));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 

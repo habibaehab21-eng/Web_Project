@@ -80,6 +80,8 @@ To send emails online, add the same `SMTP_...` / `MAIL_FROM` values from `.env.e
 - Orders: filter by status and move orders along (Received → Preparing → On the way → Delivered); the customer's tracking page updates by itself
 - Reservations: confirm / complete / cancel
 - Menu: add, edit, delete dishes; mark as Chef's pick or Sold out
+- Transactions: orders and reservation deposits between two dates, with the total
+- Users: every registered account with phone, registration date and number of orders and bookings; search by name or email
 - Messages from the contact form and review moderation
 
 **Demo tip:** open the site as a customer in one window and the admin dashboard in another (or a private window). Place an order, then change its status from the dashboard and watch the tracking update.
@@ -91,6 +93,8 @@ Web_Project/
 ├── server.js            Express server + REST API
 ├── db.js                Opens the database, creates tables, inserts sample data
 ├── mailer.js            Sends booking confirmation emails
+├── events.js            Event bus (Observer pattern): email + activity log react to events
+├── payments.js          Payment methods (Strategy pattern)
 ├── .env.example         Email settings template (copy to .env)
 ├── test-email.js        Sends a sample email to check the .env settings
 ├── database/
@@ -106,6 +110,15 @@ Web_Project/
 │   └── admin.js         Admin dashboard logic
 └── package.json
 ```
+
+## Design patterns
+
+| Pattern | Where | What it does |
+|---|---|---|
+| Strategy | `payments.js` | Each payment method (cash, Visa, Apple Pay, Fawry) is an object with the same `reference()` method; orders and bookings ask the chosen strategy instead of using if/else. |
+| Observer | `events.js` | Routes publish `order:created`, `order:status`, `reservation:created`, `reservation:status`; the confirmation email and the activity log are listeners. |
+| Singleton | `db.js` / `server.js` | One database connection is opened at start-up and shared by every request. |
+| Decorator | `h()` in `server.js` | Wraps every route handler to turn thrown errors into JSON error responses. |
 
 ## Database tables
 
