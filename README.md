@@ -2,7 +2,7 @@
 
 A restaurant website where guests can browse the menu, find branches, book a table and order food online with live tracking. Staff manage everything from an admin dashboard.
 
-**Front-End:** HTML5, CSS3, vanilla JavaScript  
+**Front-End:** HTML5, CSS3 (Bootstrap 5.3 under a custom dark theme), vanilla JavaScript  
 **Back-End:** Node.js + Express (REST API)  
 **Database:** SQLite (`database/savora.db`), using Node's built-in `node:sqlite` module
 
