@@ -673,20 +673,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                 setBusy(btn, false);
             }
         }));
-        // Demo buttons: Customer opens Create Account (no shared demo password), Admin fills the email only.
+        // Demo buttons fill the email only; the password is always typed by hand, never stored in the page.
         $('#loginForm').insertAdjacentHTML('beforeend', `<div class="demo-accounts"><span>Demo accounts:</span>
-            <button type="button" class="demo-login" data-role="customer"><i class="fa-regular fa-user"></i> Customer</button>
-            <button type="button" class="demo-login" data-role="admin"><i class="fa-solid fa-user-shield"></i> Admin</button></div>`);
+            <button type="button" class="demo-login" data-email="sarah@test.com"><i class="fa-regular fa-user"></i> Customer</button>
+            <button type="button" class="demo-login" data-email="admin@savora.com"><i class="fa-solid fa-user-shield"></i> Admin</button></div>`);
         $$('.demo-login').forEach((b) => b.addEventListener('click', () => {
-            if (b.dataset.role === 'customer') {
-                $('.auth-tab[data-form="registerForm"]').click();
-                $('#registerForm').elements.name.focus();
-                return;
-            }
             const f = $('#loginForm');
-            f.email.value = 'admin@savora.com';
+            f.email.value = b.dataset.email;
             f.password.value = '';
-            f.password.focus(); // admin password is typed by hand, never stored in the page
+            f.password.focus();
         }));
     }
 
