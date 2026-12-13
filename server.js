@@ -157,6 +157,7 @@ app.post('/api/messages', h((req) => {
     const message = text(req.body, 'message', { max: 1000 });
     if (!isEmail(email)) fail(400, 'Please enter a valid email');
     run('INSERT INTO messages (name, email, message) VALUES (?, ?, ?)', name, email, message);
+    mailer.sendContactNotification({ name, email, message });
     return { ok: true };
 }));
 
