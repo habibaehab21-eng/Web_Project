@@ -1,7 +1,7 @@
 // Sends a sample booking email to check the .env settings:  npm run test-email [to@address]
 try { process.loadEnvFile(); } catch { console.error('No .env file found. Copy .env.example to .env and fill it in.'); process.exit(1); }
 const { enabled, transporter, FROM, reservationHtml } = require('./mailer');
-if (!enabled) { console.error('SMTP_HOST, SMTP_USER and SMTP_PASS must all be filled in .env.'); process.exit(1); }
+if (!enabled) { console.error('Fill SMTP_HOST, SMTP_USER and SMTP_PASS (or MAIL_WEBHOOK_URL and MAIL_WEBHOOK_SECRET) in .env.'); process.exit(1); }
 const to = process.argv[2] || FROM.match(/<(.+)>/)?.[1];
 transporter.sendMail({
     from: FROM, to, subject: 'Savora test email',
