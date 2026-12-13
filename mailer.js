@@ -78,4 +78,25 @@ function sendReservationConfirmation(r) {
         .catch((e) => console.error(`Could not send email to ${r.email}: ${e.message}`));
 }
 
-module.exports = { enabled, transporter, FROM, sendReservationConfirmation, reservationHtml };
+// A Contact-form message is forwarded to the restaurant's own inbox (the sender address).
+function sendContactNotification(m) {
+    const mail = {
+        from: FROM,
+        to: FROM.match(/<(.+)>/)?.[1],
+        subject: `New message from ${m.name} (Savora website)`,
+        html: `<div style="font-family:Arial,sans-serif;color:#1B1B1B">
+          <h2 style="color:#C8956C">New message from the website</h2>
+          <p><b>Name:</b> ${esc(m.name)}<br><b>Email:</b> <a href="mailto:${esc(m.email)}">${esc(m.email)}</a></p>
+          <p style="white-space:pre-wrap;background:#FAF6F1;padding:15px;border-radius:10px">${esc(m.message)}</p>
+          <p style="color:#888;font-size:13px">Reply to the email above to answer. The message is also in the Admin Dashboard.</p></div>`,
+    };
+    if (!enabled) {
+        console.log(`[email not configured] Would forward the message from ${m.email}`);
+        return;
+    }
+    transporter.sendMail(mail)
+        .then(() => console.log(`Contact message from ${m.email} forwarded`))
+        .catch((e) => console.error(`Could not forward contact message: ${e.message}`));
+}
+
+module.exports = { enabled, transporter, FROM, sendReservationConfirmation, sendContactNotification, reservationHtml };
