@@ -26,8 +26,8 @@ function seed(db) {
             .run(...Object.values(row)).lastInsertRowid;
     };
 
-    // Users (test accounts are listed in README.md)
-    const admin = insert('users', { name: 'Savora Admin', email: 'admin@savora.com', phone: '01000000000', password_hash: hashPassword('admin123'), role: 'admin' });
+    // Users (test accounts are listed in README.md). A public host sets ADMIN_PASSWORD so the README password doesn't open its dashboard.
+    const admin = insert('users', { name: 'Savora Admin', email: 'admin@savora.com', phone: '01000000000', password_hash: hashPassword(process.env.ADMIN_PASSWORD || 'admin123'), role: 'admin' });
     const sara = insert('users', { name: 'Sarah Mohamed', email: 'sarah@test.com', phone: '01011112222', password_hash: hashPassword('sarah123') });
     const ahmed = insert('users', { name: 'Ahmed Khaled', email: 'ahmed@test.com', phone: '01033334444', password_hash: hashPassword('ahmed123') });
 
