@@ -673,15 +673,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                 setBusy(btn, false);
             }
         }));
-        // Demo buttons fill the email only; the password is always typed by hand, never stored in the page.
+        // Customer clears both fields; Admin fills the email only. Passwords are always typed by hand.
         $('#loginForm').insertAdjacentHTML('beforeend', `<div class="demo-accounts"><span>Demo accounts:</span>
-            <button type="button" class="demo-login" data-email="sarah@test.com"><i class="fa-regular fa-user"></i> Customer</button>
+            <button type="button" class="demo-login" data-email=""><i class="fa-regular fa-user"></i> Customer</button>
             <button type="button" class="demo-login" data-email="admin@savora.com"><i class="fa-solid fa-user-shield"></i> Admin</button></div>`);
         $$('.demo-login').forEach((b) => b.addEventListener('click', () => {
             const f = $('#loginForm');
             f.email.value = b.dataset.email;
             f.password.value = '';
-            f.password.focus();
+            (b.dataset.email ? f.password : f.email).focus();
         }));
     }
 
