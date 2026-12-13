@@ -2,19 +2,33 @@
 // Without settings the site still works: emails are just printed in the terminal.
 const nodemailer = require('nodemailer');
 
-const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM } = process.env;
-const enabled = Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS);
+const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, MAIL_FROM, MAIL_WEBHOOK_URL, MAIL_WEBHOOK_SECRET } = process.env;
 
-const transporter = enabled && nodemailer.createTransport({
+// MAIL_FROM may be a full "Name <address>" (needed for Brevo, whose login is not an address you can send from)
+// or just a display name, in which case the login address is used.
+const FROM = MAIL_FROM?.includes('<') ? MAIL_FROM : `"${MAIL_FROM || 'Savora Restaurant'}" <${SMTP_USER}>`;
+
+// Hosts like Railway's free plan block SMTP, so a Google Apps Script web app (apps-script/Code.gs)
+// can send the mail over HTTPS instead. When its URL and secret are set, it is used instead of SMTP.
+async function sendViaWebhook(mail) {
+    const res = await fetch(MAIL_WEBHOOK_URL, {
+        method: 'POST',
+        body: JSON.stringify({ secret: MAIL_WEBHOOK_SECRET, to: mail.to, subject: mail.subject, html: mail.html,
+            name: FROM.replace(/\s*<.*>/, '').replace(/"/g, '') }),
+    });
+    const text = (await res.text()).trim();
+    if (text !== 'ok') throw new Error(`Apps Script answered: ${text.slice(0, 200)}`);
+}
+
+const useWebhook = Boolean(MAIL_WEBHOOK_URL && MAIL_WEBHOOK_SECRET);
+const enabled = useWebhook || Boolean(SMTP_HOST && SMTP_USER && SMTP_PASS);
+
+const transporter = useWebhook ? { sendMail: sendViaWebhook } : enabled && nodemailer.createTransport({
     host: SMTP_HOST,
     port: Number(SMTP_PORT) || 465,
     secure: (Number(SMTP_PORT) || 465) === 465,
     auth: { user: SMTP_USER, pass: SMTP_PASS },
 });
-
-// MAIL_FROM may be a full "Name <address>" (needed for Brevo, whose login is not an address you can send from)
-// or just a display name, in which case the login address is used.
-const FROM = MAIL_FROM?.includes('<') ? MAIL_FROM : `"${MAIL_FROM || 'Savora Restaurant'}" <${SMTP_USER}>`;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
