@@ -364,6 +364,18 @@ app.get('/api/admin/users', h((req) => {
                 FROM users u ORDER BY u.id DESC`);
 }));
 
+// Whole-database download for the admin (open it with DB Browser for SQLite). Login sessions are left out of the copy.
+app.get('/api/admin/backup', h((req, res) => {
+    requireAdmin(req);
+    const { DatabaseSync } = require('node:sqlite');
+    const file = path.join(require('node:os').tmpdir(), `savora-${crypto.randomBytes(6).toString('hex')}.db`);
+    db.exec(`VACUUM INTO '${file}'`);
+    const copy = new DatabaseSync(file);
+    copy.exec('DELETE FROM sessions; VACUUM');
+    copy.close();
+    res.download(file, `savora-${new Date().toISOString().slice(0, 10)}.db`, () => require('node:fs').rmSync(file, { force: true }));
+}));
+
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found' }));
 
 app.listen(PORT, () => {
