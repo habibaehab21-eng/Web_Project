@@ -673,18 +673,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                 setBusy(btn, false);
             }
         }));
-        // Demo buttons on every host: Customer fills a demo account, Admin fills the email only (password typed by hand).
-        {
-            $('#loginForm').insertAdjacentHTML('beforeend', `<div class="demo-accounts"><span>Demo accounts:</span>
-                <button type="button" class="demo-login" data-email="sarah@test.com" data-password="sarah123"><i class="fa-regular fa-user"></i> Customer</button>
-                <button type="button" class="demo-login" data-email="admin@savora.com" data-password=""><i class="fa-solid fa-user-shield"></i> Admin</button></div>`);
-            $$('.demo-login').forEach((b) => b.addEventListener('click', () => {
-                const f = $('#loginForm');
-                f.email.value = b.dataset.email;
-                f.password.value = b.dataset.password;
-                if (!b.dataset.password) f.password.focus(); // admin password is typed by hand, never stored in the page
-            }));
-        }
+        // Demo buttons: Customer opens Create Account (no shared demo password), Admin fills the email only.
+        $('#loginForm').insertAdjacentHTML('beforeend', `<div class="demo-accounts"><span>Demo accounts:</span>
+            <button type="button" class="demo-login" data-role="customer"><i class="fa-regular fa-user"></i> Customer</button>
+            <button type="button" class="demo-login" data-role="admin"><i class="fa-solid fa-user-shield"></i> Admin</button></div>`);
+        $$('.demo-login').forEach((b) => b.addEventListener('click', () => {
+            if (b.dataset.role === 'customer') {
+                $('.auth-tab[data-form="registerForm"]').click();
+                $('#registerForm').elements.name.focus();
+                return;
+            }
+            const f = $('#loginForm');
+            f.email.value = 'admin@savora.com';
+            f.password.value = '';
+            f.password.focus(); // admin password is typed by hand, never stored in the page
+        }));
     }
 
     // ==========================================
